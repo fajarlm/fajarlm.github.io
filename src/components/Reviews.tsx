@@ -47,6 +47,55 @@ const RELATION_OPTIONS = [
   { value: 'Peer', label: { en: 'Peer / Friend', id: 'Teman' } }
 ];
 
+/**
+ * Localizes relationship data into the currently selected language (en / id),
+ * handling existing stored values in either English or Indonesian seamlessly.
+ */
+export const getLocalizedRelation = (relation?: string, lang: Language = 'id'): string => {
+  if (!relation) return '';
+  const normalized = relation.trim().toLowerCase();
+
+  if (normalized === 'client' || normalized === 'klien') {
+    return lang === 'en' ? 'Client' : 'Klien';
+  }
+  if (normalized === 'colleague' || normalized === 'rekan kerja' || normalized === 'rekan') {
+    return lang === 'en' ? 'Colleague' : 'Rekan Kerja';
+  }
+  if (
+    normalized === 'project partner' || 
+    normalized === 'rekan proyek' || 
+    normalized === 'partner' || 
+    normalized === 'mitra proyek'
+  ) {
+    return lang === 'en' ? 'Project Partner' : 'Rekan Proyek';
+  }
+  if (normalized === 'mentor') {
+    return lang === 'en' ? 'Mentor' : 'Mentor';
+  }
+  if (
+    normalized === 'peer' || 
+    normalized === 'peer / friend' || 
+    normalized === 'teman' || 
+    normalized === 'friend' || 
+    normalized === 'sahabat'
+  ) {
+    return lang === 'en' ? 'Peer / Friend' : 'Teman';
+  }
+
+  const found = RELATION_OPTIONS.find(
+    opt => 
+      opt.value.toLowerCase() === normalized || 
+      opt.label.en.toLowerCase() === normalized || 
+      opt.label.id.toLowerCase() === normalized
+  );
+
+  if (found) {
+    return found.label[lang];
+  }
+
+  return relation;
+};
+
 export const renderStars = (rating: number, size = 15) => {
   const stars = [];
   for (let i = 1; i <= 5; i++) {
@@ -618,7 +667,7 @@ const Reviews: React.FC<ReviewsProps> = ({ lang }) => {
                         <div className="flex items-center gap-1.5">
                           {r.relation && (
                             <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--icon-bg)] text-[var(--text-muted)] border border-[var(--border)]">
-                              {r.relation}
+                              {getLocalizedRelation(r.relation, lang)}
                             </span>
                           )}
 
@@ -729,7 +778,9 @@ const Reviews: React.FC<ReviewsProps> = ({ lang }) => {
 
             <div className="p-4 rounded-2xl bg-[var(--icon-bg)] border border-[var(--border)] text-xs space-y-1.5">
               <div className="font-bold text-[var(--text)]">{reviewToDelete.name}</div>
-              <div className="text-[11px] text-[var(--text-muted)]">{reviewToDelete.role}</div>
+              <div className="text-[11px] text-[var(--text-muted)]">
+                {reviewToDelete.role} {reviewToDelete.company ? `• ${reviewToDelete.company}` : ''} {reviewToDelete.relation ? `• ${getLocalizedRelation(reviewToDelete.relation, lang)}` : ''}
+              </div>
               <p className="text-xs italic text-[var(--text)] opacity-90 line-clamp-3 pt-1">
                 "{reviewToDelete.message}"
               </p>

@@ -69,6 +69,21 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem('lang', lang);
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'en'
+        ? 'Fajar Kusuma (fajarlm) — Fullstack Web & Mobile Developer | Portfolio'
+        : 'Fajar Kusuma (fajarlm) — Fullstack Web & Mobile Developer | Portofolio';
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        lang === 'en'
+          ? 'Official portfolio of Fajar Kusuma (fajarlm), Fullstack Web & Mobile Developer (React, Next.js, Laravel, Flutter) from Bogor, Indonesia. Explore projects, certificates, and reviews.'
+          : 'Portofolio resmi Fajar Kusuma (fajarlm), Fullstack Web & Mobile Developer (React, Next.js, Laravel, Flutter) dari Bogor, Indonesia. Jelajahi proyek, sertifikat, dan ulasan.'
+      );
+    }
   }, [lang]);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });

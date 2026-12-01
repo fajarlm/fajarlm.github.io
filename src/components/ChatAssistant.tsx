@@ -3,12 +3,12 @@ import {
   MessageSquare, 
   X, 
   Send, 
-  Sparkles, 
   Bot, 
   ExternalLink, 
   PhoneCall
 } from 'lucide-react';
 import { translations } from '../data/portfolioData';
+import { askGeminiAssistant, generateLocalAssistantReply } from '../services/aiChatService';
 import type { Language, ChatMessage } from '../types';
 
 interface ChatAssistantProps {
@@ -112,75 +112,9 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
     }
   }, [messages, isTyping, isOpen, activeTab]);
 
-  // Enhanced Knowledge base answers engine
-  const generateAssistantReply = (query: string): string => {
-    const q = query.toLowerCase();
-
-    // 1. Skills / Keahlian
-    if (q.includes('skill') || q.includes('keahlian') || q.includes('teknologi') || q.includes('stack') || q.includes('tech') || q.includes('bisa apa')) {
-      if (lang === 'en') {
-        return `Fajar specializes in fullstack and mobile software engineering:\n• **Frontend Web:** React, Next.js, Vue 3, Tailwind CSS, TypeScript, HTML5/CSS3\n• **Mobile App:** Flutter & Dart (Cross-platform Android & iOS)\n• **Backend & APIs:** Laravel, Node.js, Express.js, RESTful APIs, Livewire\n• **Databases:** MySQL, PostgreSQL, MongoDB, Prisma ORM, Supabase\n• **Tools & Workflow:** Git & GitHub, Postman, Figma, Linux/VPS`;
-      } else {
-        return `Keahlian teknis utama Fajar Kusuma mencakup pengembangan web dan mobile modern:\n• **Frontend Web:** React, Next.js, Vue 3, Tailwind CSS, TypeScript, HTML5/CSS3\n• **Aplikasi Mobile:** Flutter & Dart (Cross-platform Android & iOS)\n• **Backend & API:** Laravel, Node.js, Express.js, RESTful API, Livewire\n• **Database:** MySQL, PostgreSQL, MongoDB, Prisma ORM, Supabase\n• **Tools & Workflow:** Git & GitHub, Postman, Figma, Linux/VPS`;
-      }
-    }
-
-    // 2. Mobile projects (Quranic & AeroWeather & GOTOH)
-    if (q.includes('mobile') || q.includes('flutter') || q.includes('apk') || q.includes('quran') || q.includes('weather') || q.includes('cuaca') || q.includes('gotoh')) {
-      if (lang === 'en') {
-        return `Fajar has created production-ready Flutter mobile applications with APK release downloads:\n1. **Quranic Mobile**: Authentic Uthmani scripture, audio recitations by global Qari, official Kemenag Indonesian translation, and SQLite offline bookmarking.\n2. **AeroWeather Mobile**: Real-time atmospheric & AQI telemetry powered by OpenWeather API with glassmorphism UI.\n3. **GOTOH Mobile**: Community workout streak tracking, calorie expenditure telemetry, and trainer consultation.\n\nYou can click **"Unduh APK"** on the mobile project cards to try them directly!`;
-      } else {
-        return `Fajar memiliki beberapa proyek aplikasi mobile Flutter dengan rilis file APK yang bisa diunduh langsung:\n1. **Quranic Mobile**: Aplikasi Al-Quran dengan tipografi Utsmani, streaming murattal audio, terjemahan resmi Kemenag RI, dan bookmarking offline SQLite.\n2. **AeroWeather Mobile**: Pemantau cuaca dan kualitas udara (AQI) real-time dengan OpenWeather API dan UI glassmorphism.\n3. **GOTOH Mobile**: Aplikasi pelacak kalori, streak olahraga komunitas, dan konsultasi trainer.\n\nAnda bisa langsung mengklik tombol **"Unduh APK"** pada kartu proyek untuk menginstal aplikasinya!`;
-      }
-    }
-
-    // 3. Web Projects (Wishora, Moneta, DocMorph, AbsensiKu, Chen ERD)
-    if (q.includes('web') || q.includes('proyek') || q.includes('project') || q.includes('moneta') || q.includes('wishora') || q.includes('docmorph') || q.includes('chen') || q.includes('absensi')) {
-      if (lang === 'en') {
-        return `Highlights of Fajar's featured web platforms:\n• **Wishora** (Next.js, Framer Motion) — Interactive digital greeting cards & virtual candle blowing.\n• **Moneta** (Next.js, Supabase, Gemini AI) — AI-driven personal finance dashboard with real-time budget tracking.\n• **DocMorph Studio** (WASM, Next.js) — In-browser local neural document converter.\n• **Chen ERD Generator** (React, Canvas/SVG) — Interactive SQL to Peter Chen notation diagram modeler.\n• **AbsensiKu v2.0** (Laravel, Livewire, MySQL) — Role-based real-time school attendance management system.`;
-      } else {
-        return `Berikut beberapa proyek web unggulan yang telah dibangun Fajar:\n• **Wishora** (Next.js, Framer Motion) — Platform kartu ucapan interaktif dengan fitur tiup lilin virtual.\n• **Moneta** (Next.js, Supabase, Gemini AI) — Dashboard keuangan pribadi cerdas bertenaga AI dan analitik anggaran.\n• **DocMorph Studio** (WASM, Next.js) — Pengonversi dokumen multi-format di browser tanpa upload server.\n• **Chen ERD Generator** (React, Canvas/SVG) — Generator diagram ERD notasi Peter Chen interaktif dari skema SQL.\n• **AbsensiKu v2.0** (Laravel, Livewire, MySQL) — Sistem manajemen presensi sekolah real-time multi-role.`;
-      }
-    }
-
-    // 4. Internship / Experience
-    if (q.includes('magang') || q.includes('intern') || q.includes('pengalaman') || q.includes('experience') || q.includes('surya') || q.includes('kerja')) {
-      if (lang === 'en') {
-        return `Fajar has solid professional experience:\n• **Frontend Developer Intern @ PT. Surya Manggala Informatika** (Jul 2025 - Dec 2025):\n  - Built modular Vue 3 components with the Composition API.\n  - Implemented dual-language UI internationalization (i18n EN/ID) across key modules.\n• **Fullstack Web Developer (Freelance)** (2024 - Present):\n  - Delivering custom responsive web applications for various business clients with Laravel and Next.js.`;
-      } else {
-        return `Pengalaman kerja dan profesional Fajar:\n• **Frontend Developer Magang @ PT. Surya Manggala Informatika** (Juli 2025 - Desember 2025):\n  - Mengembangkan komponen modular Vue 3 menggunakan Composition API.\n  - Mengimplementasikan lokalisasi UI internasional (i18n EN/ID) untuk modul perusahaan.\n• **Fullstack Web Developer (Freelance)** (2024 - Sekarang):\n  - Membangun berbagai aplikasi web custom untuk klien menggunakan Laravel, Next.js, dan Tailwind CSS.`;
-      }
-    }
-
-    // 5. Contact / Hire / WhatsApp
-    if (q.includes('kontak') || q.includes('contact') || q.includes('hubungi') || q.includes('hire') || q.includes('wa') || q.includes('whatsapp') || q.includes('email') || q.includes('kerja sama') || q.includes('freelance') || q.includes('rate') || q.includes('harga')) {
-      if (lang === 'en') {
-        return `Fajar is actively open for **internships, junior developer roles, and freelance projects**!\nYou can reach him directly through:\n• **WhatsApp:** +62 857-7903-9757 (switch to the "WhatsApp Direct" tab above!)\n• **Email:** kusumafajar080802@gmail.com\n• **LinkedIn:** linkedin.com/in/fajar-kusuma-2f88/\n• **GitHub:** github.com/fajarlm`;
-      } else {
-        return `Fajar saat ini sangat terbuka untuk **posisi magang, junior developer, maupun proyek freelance**!\nAnda bisa langsung menghubungi Fajar melalui:\n• **WhatsApp:** +62 857-7903-9757 (atau klik tab "WhatsApp Langsung" di atas!)\n• **Email:** kusumafajar080802@gmail.com\n• **LinkedIn:** linkedin.com/in/fajar-kusuma-2f88/\n• **GitHub:** github.com/fajarlm`;
-      }
-    }
-
-    // 6. About Fajar & School
-    if (q.includes('siapa') || q.includes('who') || q.includes('tentang') || q.includes('about') || q.includes('sekolah') || q.includes('school') || q.includes('wikrama') || q.includes('fajar')) {
-      if (lang === 'en') {
-        return `Fajar Kusuma is a Software Engineering student at SMK Wikrama Bogor passionate about turning ideas into intuitive digital products. He combines strong fullstack fundamentals with mobile engineering and loves clean code architecture.`;
-      } else {
-        return `Fajar Kusuma adalah siswa jurusan Rekayasa Perangkat Lunak (RPL) di SMK Wikrama Bogor. Fajar berfokus pada pengembangan produk web dan mobile nyata dengan arsitektur kode yang rapi, UI/UX interaktif, dan performa tinggi.`;
-      }
-    }
-
-    // Default polite response
-    if (lang === 'en') {
-      return `Thank you for reaching out! Fajar is a Fullstack & Mobile Developer skilled in React, Next.js, Laravel, and Flutter. You can explore his projects, download mobile APKs, or contact him directly via the WhatsApp tab above. What else would you like to know about Fajar?`;
-    } else {
-      return `Terima kasih telah bertanya! Fajar adalah Fullstack & Mobile Developer yang menguasai React, Next.js, Laravel, dan Flutter. Anda bisa melihat proyeknya di portofolio ini, mengunduh file APK mobile, atau langsung chat Fajar via tab WhatsApp di atas. Ada hal spesifik lain yang ingin Anda ketahui?`;
-    }
-  };
-
-  const handleSendMessage = (textToSend?: string) => {
+  const handleSendMessage = async (textToSend?: string) => {
     const text = (textToSend || inputMessage).trim();
-    if (!text) return;
+    if (!text || isTyping) return;
 
     const userMsg: ChatMessage = {
       id: `usr-${Date.now()}`,
@@ -189,12 +123,14 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    setMessages(prev => [...prev, userMsg]);
+    const updatedMessages = [...messages, userMsg];
+    setMessages(updatedMessages);
     setInputMessage('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const reply = generateAssistantReply(text);
+    try {
+      // Call Google Gemini API (with seamless fallback to offline local knowledge engine)
+      const reply = await askGeminiAssistant(text, updatedMessages, lang);
       const assistantMsg: ChatMessage = {
         id: `ast-${Date.now()}`,
         sender: 'assistant',
@@ -202,8 +138,18 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setMessages(prev => [...prev, assistantMsg]);
+    } catch {
+      const fallbackReply = generateLocalAssistantReply(text, lang);
+      const assistantMsg: ChatMessage = {
+        id: `ast-${Date.now()}`,
+        sender: 'assistant',
+        text: fallbackReply,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages(prev => [...prev, assistantMsg]);
+    } finally {
       setIsTyping(false);
-    }, 450);
+    }
   };
 
   const handleOpenWhatsApp = (e: React.FormEvent) => {
@@ -278,9 +224,8 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-[var(--bg)] rounded-full"></span>
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-extrabold tracking-tight flex items-center gap-1.5">
+                <h4 className="text-xs sm:text-sm font-extrabold tracking-tight">
                   {t.headerTitle}
-                  <Sparkles size={13} className="text-[var(--accent)]" />
                 </h4>
                 <p className="text-[10px] text-emerald-500 font-semibold flex items-center gap-1 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -306,7 +251,7 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
               onClick={() => setActiveTab('ai')}
               className={`py-2 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'ai' ? 'bg-[var(--bg)] text-[var(--text)] shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'}`}
             >
-              <Sparkles size={14} className={activeTab === 'ai' ? 'text-[var(--accent)]' : ''} />
+              <Bot size={14} className={activeTab === 'ai' ? 'text-[var(--accent)]' : ''} />
               <span>{t.tabAi}</span>
             </button>
             <button
