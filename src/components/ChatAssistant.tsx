@@ -212,7 +212,10 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
 
       {/* Floating Chat Modal with Soft Transparency */}
       {isOpen && (
-        <div className="fixed bottom-6 right-4 sm:right-6 z-[90] w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[85vh] card-minimal rounded-[2.5rem] shadow-2xl border border-[var(--border)] flex flex-col bg-[var(--bg)]/95 backdrop-blur-xl text-[var(--text)] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div
+          data-lenis-prevent
+          className="fixed bottom-6 right-4 sm:right-6 z-[90] w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[85vh] card-minimal rounded-[2.5rem] shadow-2xl border border-[var(--border)] flex flex-col bg-[var(--bg)]/95 backdrop-blur-xl text-[var(--text)] overflow-hidden overscroll-contain animate-in fade-in slide-in-from-bottom-5 duration-300"
+        >
           
           {/* Header */}
           <div className="p-4 sm:p-5 bg-[var(--icon-bg)]/80 border-b border-[var(--border)] flex items-center justify-between shrink-0">
@@ -265,9 +268,12 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
 
           {/* Tab Content 1: AI Chat */}
           {activeTab === 'ai' && (
-            <div className="flex flex-col flex-grow overflow-hidden">
+            <div className="flex flex-col flex-grow min-h-0 overflow-hidden">
               {/* Message List */}
-              <div className="flex-grow p-4 overflow-y-auto space-y-4 text-xs">
+              <div
+                data-lenis-prevent
+                className="flex-grow min-h-0 p-4 overflow-y-auto overscroll-contain space-y-4 text-xs"
+              >
                 {messages.map((m) => (
                   <div
                     key={m.id}
@@ -344,7 +350,10 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ lang }) => {
 
           {/* Tab Content 2: WhatsApp Direct */}
           {activeTab === 'wa' && (
-            <div className="flex-grow p-5 overflow-y-auto flex flex-col justify-between">
+            <div
+              data-lenis-prevent
+              className="flex-grow min-h-0 p-5 overflow-y-auto overscroll-contain flex flex-col justify-between"
+            >
               <div className="space-y-4">
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                   <h5 className="text-xs font-bold flex items-center gap-2">
