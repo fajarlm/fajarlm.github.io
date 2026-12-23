@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Download } from 'lucide-react';
 import { translations, projectsData, certificatesData, experiencesData } from '../data/portfolioData';
-import imageProfil from '../assets/profil.png';
+import imageProfil from '../assets/profil.jpg';
 import cvFile from '../assets/CV Fajar Kusuma .pdf';
 import StrokeText from './ui/StrokeText';
 import TiltCard from './ui/TiltCard';
@@ -92,7 +92,7 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
                 <img 
                   src={imageProfil} 
                   alt="Fajar Kusuma" 
-                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105"
                   style={{ borderRadius: '3.5rem' }}
                 />
               </div>
